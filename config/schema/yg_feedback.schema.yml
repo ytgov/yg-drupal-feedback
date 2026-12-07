@@ -1,0 +1,44 @@
+yg_feedback.settings:
+  type: config_object
+  label: 'Feedback link settings'
+  mapping:
+    service_name:
+      type: mapping
+      label: 'Service name, exactly as in the Services Inventory'
+      mapping:
+        en:
+          type: string
+          label: 'English (the inventory''s Title)'
+        fr:
+          type: string
+          label: 'French (the inventory''s French service title)'
+    form_url:
+      type: mapping
+      label: 'Feedback form address'
+      mapping:
+        en:
+          type: uri
+          label: 'English form'
+        fr:
+          type: uri
+          label: 'French form'
+    style:
+      type: string
+      label: 'Style'
+      constraints:
+        Choice:
+          - minimal
+          - detailed
+    open_mode:
+      type: string
+      label: 'How the form opens'
+      constraints:
+        Choice:
+          - popup
+          - modal
+    send_referrer:
+      type: boolean
+      label: 'Send the page address (url_referrer)'
+    css_class:
+      type: string
+      label: 'Extra CSS classes on the link''s wrapper'

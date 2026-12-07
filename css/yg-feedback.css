@@ -1,0 +1,203 @@
+/**
+ * @file
+ * The "Feedback as a service" link and its dialog.
+ *
+ * Neutral by default: text and links take the theme's font and colours. A
+ * theme adjusts it with these custom properties (on :root or any ancestor),
+ * with the classes below (the link is .yg-feedback__link), or with the extra
+ * classes set in the module's settings:
+ *
+ *   --yg-feedback-color            text colour (inherit)
+ *   --yg-feedback-font-size        detailed text size (0.875rem)
+ *   --yg-feedback-title-font-size  detailed title size (1rem)
+ *   --yg-feedback-icon-size        thumbs icons (2.25rem)
+ *   --yg-feedback-justify          alignment: flex-start, center, flex-end
+ *   --yg-feedback-padding          around the link (0)
+ *   --yg-feedback-background       behind the link (transparent)
+ *   --yg-feedback-dialog-accent    dialog buttons and header (#244c5a)
+ *   --yg-feedback-backdrop         the dimmed page (rgb(0 0 0 / 0.6))
+ */
+
+.yg-feedback {
+  display: flex;
+  justify-content: var(--yg-feedback-justify, flex-start);
+  padding: var(--yg-feedback-padding, 0);
+  background: var(--yg-feedback-background, transparent);
+  color: var(--yg-feedback-color, inherit);
+}
+
+/* Detailed */
+.yg-feedback--detailed {
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: var(--yg-feedback-font-size, 0.875rem);
+  line-height: 1.4;
+}
+
+.yg-feedback__icons {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.yg-feedback__icon {
+  width: var(--yg-feedback-icon-size, 2.25rem);
+  height: var(--yg-feedback-icon-size, 2.25rem);
+}
+
+.yg-feedback__text {
+  min-width: 0;
+}
+
+.yg-feedback__text p {
+  margin: 0;
+}
+
+.yg-feedback__title {
+  font-size: var(--yg-feedback-title-font-size, 1rem);
+  font-weight: 700;
+}
+
+.yg-feedback__text .yg-feedback__action {
+  margin-block: 0.125rem;
+}
+
+@media (max-width: 30em) {
+  .yg-feedback--detailed {
+    --yg-feedback-icon-size: 1.75rem;
+    gap: 0.5rem;
+  }
+}
+
+/* The dialog: the dimmed page while the popup is open, or the modal form. */
+html:has(.yg-feedback-dialog[open]) {
+  overflow: hidden;
+}
+
+.yg-feedback-dialog {
+  box-sizing: border-box;
+  max-width: calc(100vw - 2rem);
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.35);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.yg-feedback-dialog::backdrop {
+  background: var(--yg-feedback-backdrop, rgb(0 0 0 / 0.6));
+}
+
+.yg-feedback-dialog--popup {
+  width: 28rem;
+  text-align: center;
+}
+
+.yg-feedback-dialog__message {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.yg-feedback-dialog__hint {
+  margin: 0 0 1.25rem;
+}
+
+.yg-feedback-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.yg-feedback-dialog__button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--yg-feedback-dialog-accent, #244c5a);
+  border-radius: 0.25rem;
+  background: #fff;
+  color: var(--yg-feedback-dialog-accent, #244c5a);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yg-feedback-dialog__button--primary {
+  background: var(--yg-feedback-dialog-accent, #244c5a);
+  color: #fff;
+}
+
+.yg-feedback-dialog__button:focus-visible,
+.yg-feedback-dialog__close:focus-visible {
+  outline: 3px solid #f2a900;
+  outline-offset: 2px;
+}
+
+/* Modal */
+.yg-feedback-dialog--modal {
+  display: none;
+  flex-direction: column;
+  width: 48rem;
+  height: min(90vh, 60rem);
+  padding: 0;
+  overflow: hidden;
+}
+
+.yg-feedback-dialog--modal[open] {
+  display: flex;
+}
+
+.yg-feedback-dialog__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  background: var(--yg-feedback-dialog-accent, #244c5a);
+  color: #fff;
+  font-weight: 700;
+}
+
+.yg-feedback-dialog__close {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.yg-feedback-dialog__frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+}
+
+/* Phones: the modal fills the screen. */
+@media (max-width: 40em) {
+  .yg-feedback-dialog--modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yg-feedback-dialog[open] {
+    animation: yg-feedback-in 0.15s ease-out;
+  }
+}
+
+@keyframes yg-feedback-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

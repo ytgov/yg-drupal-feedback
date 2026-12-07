@@ -1,0 +1,7 @@
+yg_feedback.settings:
+  path: '/admin/config/services/feedback'
+  defaults:
+    _form: '\Drupal\yg_feedback\Form\SettingsForm'
+    _title: 'Feedback link'
+  requirements:
+    _permission: 'administer site configuration'

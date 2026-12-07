@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * The "Feedback as a service" link.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function yg_feedback_theme(): array {
+  return [
+    'yg_feedback_link' => [
+      'variables' => [
+        'style' => 'minimal',
+        'url' => '',
+        'open_mode' => 'popup',
+        'send_referrer' => TRUE,
+        'attributes' => [],
+      ],
+    ],
+  ];
+}

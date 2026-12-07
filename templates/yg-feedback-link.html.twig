@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * The "Feedback as a service" link.
+ *
+ * Copy into a theme to change the markup. Keep the link's class and data
+ * attributes: yg-feedback.js uses them to add url_referrer and to open the
+ * form.
+ *
+ * Available variables:
+ * - style: "minimal" or "detailed".
+ * - url: the form's address, with onlineService.
+ * - open_mode: "popup" or "modal".
+ * - send_referrer: whether to add the page's address (url_referrer).
+ * - attributes: the wrapper's attributes (the settings' extra classes).
+ */
+#}
+{%
+  set classes = [
+    'yg-feedback',
+    'yg-feedback--' ~ style,
+  ]
+%}
+{% set link_attributes = create_attribute({
+  'class': ['yg-feedback__link'],
+  'href': url,
+  'target': '_blank',
+  'rel': 'noopener',
+  'data-yg-feedback': open_mode,
+  'data-yg-feedback-referrer': send_referrer ? 'true' : 'false',
+}) %}
+{% set new_window %}{% if open_mode == 'popup' %}<span class="visually-hidden"> {{ '(opens in a new window)'|t }}</span>{% endif %}{% endset %}
+<div{{ attributes.addClass(classes) }}>
+  {% if style == 'detailed' %}
+    {# Thumbs up and down: Lucide icons (ISC licence, lucide.dev). #}
+    <div class="yg-feedback__icons" aria-hidden="true">
+      <svg class="yg-feedback__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+      <svg class="yg-feedback__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>
+    </div>
+    <div class="yg-feedback__text">
+      <p class="yg-feedback__title">{{ 'Tell us about your experience using this digital service'|t }}</p>
+      <p class="yg-feedback__action"><a{{ link_attributes }}>{{ 'This feedback form takes less than 1 minute to complete.'|t }}{{ new_window }}</a></p>
+      <p class="yg-feedback__note">{{ 'We use it to improve the digital service.'|t }}</p>
+      <p class="yg-feedback__note">{{ 'Do not include any personal information like your name or contact information.'|t }}</p>
+    </div>
+  {% else %}
+    <a{{ link_attributes }}>{{ 'Submit website feedback'|t }}{{ new_window }}</a>
+  {% endif %}
+</div>

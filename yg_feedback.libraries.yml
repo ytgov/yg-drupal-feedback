@@ -1,0 +1,9 @@
+feedback:
+  css:
+    component:
+      css/yg-feedback.css: {}
+  js:
+    js/yg-feedback.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

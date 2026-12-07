@@ -1,0 +1,10 @@
+name: YG feedback link
+type: module
+description: 'A Drupal module that renders a pop-up Government of Yukon "Feedback as a service" form. See README.md.'
+core_version_requirement: ^11.3
+package: YG
+configure: yg_feedback.settings
+# The module's own French interface translations, imported by drush
+# locale:check and locale:update (and cron); see translations/fr.po.
+'interface translation project': yg_feedback
+'interface translation server pattern': modules/contrib/yg_feedback/translations/%language.po

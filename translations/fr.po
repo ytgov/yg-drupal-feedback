@@ -1,0 +1,51 @@
+# French interface translations for the yg_feedback module.
+#
+# Imported by "drush locale:check && drush locale:update" (and cron) through
+# the module's "interface translation server pattern". Translations customized
+# in the admin UI take precedence over these. Only "Formuler un commentaire"
+# comes from the Feedback as a service instructions; confirm the rest with
+# eServices before relying on them.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+# The minimal link.
+msgid "Submit website feedback"
+msgstr "Formuler un commentaire"
+
+# The detailed link.
+msgid "Tell us about your experience using this digital service"
+msgstr "Parlez-nous de votre expérience d'utilisation de ce service numérique"
+
+msgid "This feedback form takes less than 1 minute to complete."
+msgstr "Ce formulaire de rétroaction prend moins d'une minute à remplir."
+
+msgid "We use it to improve the digital service."
+msgstr "Nous nous en servons pour améliorer le service numérique."
+
+msgid "Do not include any personal information like your name or contact information."
+msgstr "N'incluez aucun renseignement personnel, comme votre nom ou vos coordonnées."
+
+msgid "(opens in a new window)"
+msgstr "(s'ouvre dans une nouvelle fenêtre)"
+
+# The dialog.
+msgid "The feedback form is open in another window."
+msgstr "Le formulaire de rétroaction est ouvert dans une autre fenêtre."
+
+msgid "This page comes back when you close it."
+msgstr "Vous reviendrez à cette page lorsque vous le fermerez."
+
+msgid "Go to the feedback form"
+msgstr "Aller au formulaire de rétroaction"
+
+msgid "Feedback form"
+msgstr "Formulaire de rétroaction"
+
+msgid "Feedback"
+msgstr "Rétroaction"
+
+msgid "Close"
+msgstr "Fermer"

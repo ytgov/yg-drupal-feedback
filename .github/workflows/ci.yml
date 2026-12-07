@@ -1,0 +1,37 @@
+name: CI
+
+# Checks every pull request and push to a release branch (1.x, 2.x, ...):
+# composer.json is valid, PHP and JavaScript parse, and the YAML files load.
+# The job's name, "checks", is the required status check.
+
+on:
+  push:
+    branches: [ '[0-9]*.x' ]
+  pull_request:
+    branches: [ '[0-9]*.x' ]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: composer validate
+        run: composer validate --strict --no-check-lock
+      - name: PHP syntax
+        run: find . -path ./.git -prune -o \( -name '*.php' -o -name '*.module' -o -name '*.install' \) -print0 | xargs -0 -n1 php -l
+      - name: JavaScript syntax
+        run: find js -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: YAML
+        run: |
+          find . -path ./.git -prune -o \( -name '*.yml' -o -name '*.yaml' \) -print0 |
+            xargs -0 -n1 ruby -ryaml -e 'YAML.load_file(ARGV[0], aliases: true)'
+      - name: Translations
+        run: |
+          command -v msgfmt >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q gettext; }
+          find translations -name '*.po' -print0 | xargs -0 -n1 msgfmt --check-format -o /dev/null

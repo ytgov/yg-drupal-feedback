@@ -1,0 +1,20 @@
+{
+    "name": "ytgov/yg-drupal-feedback",
+    "description": "The Government of Yukon \"Feedback as a service\" link for Drupal, as a block.",
+    "type": "drupal-module",
+    "license": "MIT",
+    "keywords": ["Drupal", "Yukon", "feedback"],
+    "homepage": "https://github.com/ytgov/yg-drupal-feedback",
+    "support": {
+        "issues": "https://github.com/ytgov/yg-drupal-feedback/issues",
+        "source": "https://github.com/ytgov/yg-drupal-feedback",
+        "security": "https://github.com/ytgov/yg-drupal-feedback/security/policy"
+    },
+    "require": {
+        "composer/installers": "^2.0",
+        "drupal/core": "^11.3"
+    },
+    "extra": {
+        "installer-name": "yg_feedback"
+    }
+}
