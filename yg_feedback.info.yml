@@ -1,4 +1,4 @@
-name: YG feedback link
+name: YG Feedback as a Service for Drupal
 type: module
 description: 'A Drupal module that renders a pop-up Government of Yukon "Feedback as a service" form. See README.md.'
 core_version_requirement: ^11.3

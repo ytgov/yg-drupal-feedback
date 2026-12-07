@@ -40,9 +40,9 @@ final class YgFeedbackHooks {
     }
     return [
       'yg_feedback' => [
-        'title' => $this->t('Feedback link'),
+        'title' => $this->t('YG Feedback as a Service for Drupal'),
         'value' => $this->t('No service name (@languages)', ['@languages' => implode(', ', $missing)]),
-        'description' => $this->t('Set the service name, exactly as in the Services Inventory, on the <a href=":url">Feedback link settings</a>. Without the English name the link isn\'t shown; without the French one, French pages send the English name.', [
+        'description' => $this->t('Set the service name, exactly as in the Services Inventory, on the <a href=":url">YG Feedback as a Service for Drupal settings</a>. Without the English name the link isn\'t shown; without the French one, French pages send the English name.', [
           ':url' => Url::fromRoute('yg_feedback.settings')->toString(),
         ]),
         'severity' => RequirementSeverity::Warning,

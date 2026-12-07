@@ -1,5 +1,5 @@
 yg_feedback.settings:
-  title: 'Feedback link'
+  title: 'YG Feedback as a Service for Drupal'
   description: 'The service name and style of the "Feedback as a service" link.'
   route_name: yg_feedback.settings
   parent: system.admin_config_services
