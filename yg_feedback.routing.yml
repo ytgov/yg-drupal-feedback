@@ -2,6 +2,6 @@ yg_feedback.settings:
   path: '/admin/config/services/feedback'
   defaults:
     _form: '\Drupal\yg_feedback\Form\SettingsForm'
-    _title: 'Feedback link'
+    _title: 'YG Feedback as a Service for Drupal'
   requirements:
     _permission: 'administer site configuration'

@@ -1,4 +1,4 @@
-# YG feedback link (yg_feedback)
+# YG Feedback as a Service for Drupal (yg_feedback)
 
 A Drupal module that renders a pop-up Government of Yukon "Feedback as a service"
 form. Responses are sent to the department running the program seeking feedback
@@ -23,7 +23,7 @@ Composer installs it in `modules/contrib/yg_feedback` (with
 1. Ask eServices to add the service to the Services Inventory (Title, Dept,
    French service title) and to check that the department has its
    "Feedback - DEPT" SharePoint list.
-2. In **Configuration > Web services > Feedback link**
+2. In **Configuration > Web services > YG Feedback as a Service for Drupal**
    (`/admin/config/services/feedback`), set:
    - **Service name**, English and French, exactly as the inventory's Title
      and French service title. The link is hidden while the English name is
@@ -37,7 +37,7 @@ Composer installs it in `modules/contrib/yg_feedback` (with
      below).
    - **url_referrer:** sends the page's address, without its query string or
      fragment.
-3. Place the block **Feedback link (Feedback as a service)** in the theme's
+3. Place the block **YG Feedback as a Service link** in the theme's
    region, with its title hidden.
 4. Export the config (`drush cex`), and test: start the open-text answer
    with "TEST" so eServices can tell it apart. Responses take 2 to 3 minutes

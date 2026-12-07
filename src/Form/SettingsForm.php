@@ -22,7 +22,7 @@ final class SettingsForm extends ConfigFormBase {
 
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $form['help'] = [
-      '#markup' => '<p>' . $this->t('The link opens the Government of Yukon "Feedback as a service" form. Responses reach the department through the Services Inventory, which matches the service name exactly. Place the "Feedback link (Feedback as a service)" block where it should appear, usually just above the footer or near the copyright.') . '</p>',
+      '#markup' => '<p>' . $this->t('The link opens the Government of Yukon "Feedback as a service" form. Responses reach the department through the Services Inventory, which matches the service name exactly. Place the "YG Feedback as a Service link" block where it should appear, usually just above the footer or near the copyright.') . '</p>',
     ];
 
     $form['service_name'] = [

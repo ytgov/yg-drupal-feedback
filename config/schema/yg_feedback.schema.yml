@@ -1,6 +1,6 @@
 yg_feedback.settings:
   type: config_object
-  label: 'Feedback link settings'
+  label: 'YG Feedback as a Service for Drupal settings'
   mapping:
     service_name:
       type: mapping

@@ -23,7 +23,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 #[Block(
   id: 'yg_feedback_link',
-  admin_label: new TranslatableMarkup('Feedback link (Feedback as a service)'),
+  admin_label: new TranslatableMarkup('YG Feedback as a Service link'),
   category: new TranslatableMarkup('YG'),
 )]
 final class FeedbackLinkBlock extends BlockBase implements ContainerFactoryPluginInterface {
