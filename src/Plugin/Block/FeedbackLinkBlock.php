@@ -28,6 +28,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class FeedbackLinkBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
+  /**
+   * How the form can open (yg_feedback.settings:open_mode).
+   */
+  private const OPEN_MODES = ['new_tab', 'same_tab', 'popup', 'modal'];
+
   public function __construct(
     array $configuration,
     $plugin_id,
@@ -77,7 +82,7 @@ final class FeedbackLinkBlock extends BlockBase implements ContainerFactoryPlugi
         '#theme' => 'yg_feedback_link',
         '#style' => $config->get('style') === 'detailed' ? 'detailed' : 'minimal',
         '#url' => self::formUrl($base, $service),
-        '#open_mode' => $config->get('open_mode') === 'modal' ? 'modal' : 'popup',
+        '#open_mode' => in_array($config->get('open_mode'), self::OPEN_MODES, TRUE) ? $config->get('open_mode') : 'new_tab',
         '#send_referrer' => (bool) $config->get('send_referrer'),
         '#attributes' => ['class' => array_values($classes)],
         '#attached' => ['library' => ['yg_feedback/feedback']],

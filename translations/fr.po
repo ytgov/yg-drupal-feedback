@@ -31,6 +31,9 @@ msgstr "N'incluez aucun renseignement personnel, comme votre nom ou vos coordonn
 msgid "(opens in a new window)"
 msgstr "(s'ouvre dans une nouvelle fenêtre)"
 
+msgid "(opens in a new tab)"
+msgstr "(s'ouvre dans un nouvel onglet)"
+
 # The dialog.
 msgid "The feedback form is open in another window."
 msgstr "Le formulaire de rétroaction est ouvert dans une autre fenêtre."

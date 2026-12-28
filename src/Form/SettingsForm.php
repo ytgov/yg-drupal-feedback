@@ -56,10 +56,12 @@ final class SettingsForm extends ConfigFormBase {
       '#type' => 'radios',
       '#title' => $this->t('How the form opens'),
       '#options' => [
-        'popup' => $this->t('Popup window, with this page dimmed until it closes (a new tab on phones)'),
+        'new_tab' => $this->t('New tab'),
+        'same_tab' => $this->t('Same tab: the form replaces this page (people come back with the browser\'s Back button)'),
+        'popup' => $this->t('Popup window, with this page dimmed until it closes (a new tab on phones). Not recommended.'),
         'modal' => $this->t('Modal: in a dialog over this page'),
       ],
-      '#description' => $this->t('The modal needs the form\'s server to allow framing by this site. forms2.service.yukon.ca doesn\'t yet (it sends X-Frame-Options: SAMEORIGIN), and the dialog would stay blank. Without JavaScript, or if popups are blocked, the form opens in a new tab.'),
+      '#description' => $this->t('Government of Yukon guidance is not to use popup windows. The modal needs the form\'s server to allow framing by this site: forms2.service.yukon.ca doesn\'t yet (it sends X-Frame-Options: SAMEORIGIN), and the dialog would stay blank. Without JavaScript, or if a popup is blocked, the popup and modal open the form in a new tab.'),
       '#config_target' => 'yg_feedback.settings:open_mode',
     ];
     $form['send_referrer'] = [

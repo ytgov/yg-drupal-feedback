@@ -34,6 +34,8 @@ yg_feedback.settings:
       label: 'How the form opens'
       constraints:
         Choice:
+          - new_tab
+          - same_tab
           - popup
           - modal
     send_referrer:
