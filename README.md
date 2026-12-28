@@ -1,6 +1,6 @@
 # YG Feedback as a Service for Drupal (yg_feedback)
 
-A Drupal module that renders a pop-up Government of Yukon "Feedback as a service"
+A Drupal module that links to the Government of Yukon "Feedback as a service"
 form. Responses are sent to the department running the program seeking feedback
 via a SharePoint online list.
 
@@ -32,9 +32,14 @@ Composer installs it in `modules/contrib/yg_feedback` (with
      copyright) or detailed (thumbs up and down, "Tell us about your
      experience using this digital service" and a short explanation, usually
      just above the footer).
-   - **How the form opens:** a popup window, with the page dimmed until it
-     closes (a new tab on phones); or a modal dialog over the page (see
-     below).
+   - **How the form opens:**
+     - **New tab** (the default).
+     - **Same tab:** the form replaces the page; people come back with the
+       browser's Back button.
+     - **Popup window,** with the page dimmed until it closes (a new tab on
+       phones). Government of Yukon guidance is not to use popups: use a tab
+       instead.
+     - **Modal:** a dialog over the page. It doesn't work yet (see below).
    - **url_referrer:** sends the page's address, without its query string or
      fragment.
 3. Place the block **YG Feedback as a Service link** in the theme's
@@ -53,7 +58,7 @@ form_url:
   en: 'https://forms2.service.yukon.ca/…/submit-feedback-about-your-digital-service-experience.html'
   fr: 'https://forms2.service.yukon.ca/…/Parlez-nous-de-votre-experience-dutilisation-des-services-en-ligne.html?afAcceptLang=fr-ca'
 style: detailed        # or minimal
-open_mode: popup       # or modal
+open_mode: new_tab     # or same_tab, popup, modal
 send_referrer: true
 css_class: ''          # extra classes on the wrapper
 ```
@@ -70,10 +75,13 @@ screen on phones). **It doesn't work yet:** forms2.service.yukon.ca sends
 `X-Frame-Options: SAMEORIGIN`, so browsers leave the frame blank. It needs the
 forms team to allow framing by YG sites (for example
 `Content-Security-Policy: frame-ancestors 'self' https://*.yukon.ca`, without
-the `X-Frame-Options` header). Until then, use the popup.
+the `X-Frame-Options` header). Until then, use a tab.
 
-Without JavaScript, or when a browser blocks the popup, the link opens the
-form in a new tab. Ctrl-, Cmd-, Shift- and middle-clicks do too.
+The new and same tab modes are plain links: the module's JavaScript only adds
+`url_referrer`. In the popup and modal modes, without JavaScript, or when a
+browser blocks the popup, the link opens the form in a new tab, and so do
+Ctrl-, Cmd-, Shift- and middle-clicks. A screen reader announces "(opens in a
+new tab)" or "(opens in a new window)" for the new tab and popup modes.
 
 ## Styling it for a theme
 
@@ -102,7 +110,8 @@ colours. A theme can adjust it with:
 - **Extra classes** from the settings, for a theme's own utility classes or
   a site-specific selector.
 - **The template** `yg-feedback-link.html.twig`, copied into the theme. Keep
-  the link's class and `data-yg-feedback*` attributes.
+  the link's class, its `target` logic and its `data-yg-feedback*`
+  attributes.
 
 For example, centred white text on a dark band:
 

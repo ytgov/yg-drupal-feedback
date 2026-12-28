@@ -1,11 +1,12 @@
 /**
  * @file
- * The "Feedback as a service" link: adds the page's address (url_referrer)
- * and opens the form in a popup window, dimming this page until it closes,
- * or in a modal dialog.
+ * The "Feedback as a service" link: adds the page's address (url_referrer),
+ * and in the "popup" and "modal" modes opens the form in a popup window,
+ * dimming this page until it closes, or in a modal dialog. In the "new_tab"
+ * and "same_tab" modes the browser follows the link as usual.
  *
- * Without JavaScript, or when a popup is blocked, the link opens the form in
- * a new tab.
+ * Without JavaScript, or when a popup is blocked, the popup and modal modes
+ * open the form in a new tab.
  */
 ((Drupal, once) => {
   let dialog = null;
@@ -132,6 +133,10 @@
         if (link.dataset.ygFeedbackReferrer === 'true' && !/[?&]url_referrer=/.test(link.href)) {
           link.href = link.href.replace(/([?&]onlineService=[^&#]*)/, `$1&url_referrer=${referrer()}`);
         }
+        const mode = link.dataset.ygFeedback;
+        if (mode !== 'popup' && mode !== 'modal') {
+          return;
+        }
         link.addEventListener('click', (event) => {
           // Let the browser handle new-tab clicks (middle, Ctrl, Cmd, Shift).
           if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -140,7 +145,7 @@
           if (typeof HTMLDialogElement !== 'function') {
             return;
           }
-          const opened = link.dataset.ygFeedback === 'modal' ? openModal(link) : openPopup(link);
+          const opened = mode === 'modal' ? openModal(link) : openPopup(link);
           if (opened) {
             event.preventDefault();
           }

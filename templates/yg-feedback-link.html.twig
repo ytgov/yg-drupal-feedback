@@ -10,7 +10,9 @@
  * Available variables:
  * - style: "minimal" or "detailed".
  * - url: the form's address, with onlineService.
- * - open_mode: "popup" or "modal".
+ * - open_mode: "new_tab", "same_tab", "popup" or "modal". Only "popup" and
+ *   "modal" need yg-feedback.js to open the form; the others are plain links
+ *   (it still adds url_referrer).
  * - send_referrer: whether to add the page's address (url_referrer).
  * - attributes: the wrapper's attributes (the settings' extra classes).
  */
@@ -24,12 +26,20 @@
 {% set link_attributes = create_attribute({
   'class': ['yg-feedback__link'],
   'href': url,
-  'target': '_blank',
-  'rel': 'noopener',
   'data-yg-feedback': open_mode,
   'data-yg-feedback-referrer': send_referrer ? 'true' : 'false',
 }) %}
-{% set new_window %}{% if open_mode == 'popup' %}<span class="visually-hidden"> {{ '(opens in a new window)'|t }}</span>{% endif %}{% endset %}
+{# Every mode but the same tab falls back to a new tab without JavaScript. #}
+{% if open_mode != 'same_tab' %}
+  {% set link_attributes = link_attributes.setAttribute('target', '_blank').setAttribute('rel', 'noopener') %}
+{% endif %}
+{% set new_window %}
+  {%- if open_mode == 'popup' -%}
+    <span class="visually-hidden"> {{ '(opens in a new window)'|t }}</span>
+  {%- elseif open_mode == 'new_tab' -%}
+    <span class="visually-hidden"> {{ '(opens in a new tab)'|t }}</span>
+  {%- endif -%}
+{% endset %}
 <div{{ attributes.addClass(classes) }}>
   {% if style == 'detailed' %}
     {# Thumbs up and down: Lucide icons (ISC licence, lucide.dev). #}
